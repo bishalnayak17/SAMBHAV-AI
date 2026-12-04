@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: sambhav-backend
+    runtime: node
+    repo: https://github.com/your-username/sambhav-main
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://sambhav-frontend.vercel.app
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RENDER
+        value: "true"
+    disk:
+      name: sambhav-db
+      mountPath: /opt/render/project/src/backend
+      sizeGB: 1
+    healthCheckPath: /test
+    autoDeploy: true
