@@ -19,8 +19,10 @@ router.post("/track", authMiddleware, roleMiddleware("user"), async (req, res) =
       return res.json({ success: true, tracked: false, reason: "consent_not_enabled" });
     }
 
-    await monitoringModel.trackEvent(userId, eventType, detail, pagePath, "in_app");
-    res.json({ success: true, tracked: true });
+    // trackEvent resolves false (instead of rejecting) when the monitoring
+    // table is unavailable — monitoring is best-effort and must not 500.
+    const tracked = await monitoringModel.trackEvent(userId, eventType, detail, pagePath, "in_app");
+    res.json({ success: true, tracked: Boolean(tracked) });
   } catch (err) {
     console.error("Monitoring track error:", err.message);
     res.status(400).json({ success: false, message: "Could not record event" });
