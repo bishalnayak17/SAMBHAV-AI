@@ -22,10 +22,16 @@ cp .env.example .env
 npm run dev
 ```
 
-Health probe:
+Health probe (local):
 
 ```bash
 curl http://localhost:5000/test
+```
+
+Health probe (production):
+
+```bash
+curl https://sambhav-ai-u4pc.onrender.com/test
 ```
 
 ## 2. Local Network Error Triage
@@ -33,9 +39,9 @@ curl http://localhost:5000/test
 When frontend shows `Network Error`:
 
 1. Confirm backend process is running.
-2. Confirm `http://localhost:5000/test` returns `{"message":"Backend running"}`.
-3. Confirm `frontend/frontend/.env` has `VITE_API_URL=http://localhost:5000`.
-4. Confirm `backend/.env` has `FRONTEND_URL=http://localhost:5173`.
+2. Confirm `http://localhost:5000/test` returns `{"message":"Backend running"}` (local) or check `https://sambhav-ai-u4pc.onrender.com/test` (production).
+3. Confirm `frontend/frontend/.env` has `VITE_API_URL=http://localhost:5000` (local) or `https://sambhav-ai-u4pc.onrender.com` (production).
+4. Confirm `backend/.env` has `FRONTEND_URL=http://localhost:5173` (local) or `https://sambhav-ai-u4pc.onrender.com` (production).
 5. Restart both backend and frontend after `.env` changes.
 
 ## 3. Deployed Environment Alignment
@@ -43,13 +49,13 @@ When frontend shows `Network Error`:
 Frontend environment:
 
 ```env
-VITE_API_URL=https://<your-backend-service>.onrender.com
+VITE_API_URL=https://sambhav-ai-u4pc.onrender.com
 ```
 
 Backend environment:
 
 ```env
-FRONTEND_URL=https://<your-frontend-domain>
+FRONTEND_URL=https://sambhav-ai-u4pc.onrender.com
 JWT_SECRET=<strong-secret>
 PORT=5000
 ```
@@ -60,7 +66,7 @@ Goal: reduce cold starts for demo sessions.
 
 Recommended monitor target:
 
-- URL: `https://<your-backend-service>.onrender.com/test`
+- URL: `https://sambhav-ai-u4pc.onrender.com/test`
 - Method: `GET`
 - Interval: every 5 minutes
 - Alert: email/webhook on non-200 response

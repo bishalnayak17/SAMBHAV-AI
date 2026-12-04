@@ -21,13 +21,13 @@ cp .env.example .env
 Set environment value in `.env`:
 
 ```env
-VITE_API_URL=http://localhost:5000
+VITE_API_URL=https://sambhav-ai-u4pc.onrender.com
 ```
 
 For deployed frontend builds, set:
 
 ```env
-VITE_API_URL=https://<your-backend-service>.onrender.com
+VITE_API_URL=https://sambhav-ai-u4pc.onrender.com
 ```
 
 ## Run Commands

@@ -40,7 +40,7 @@ npm run start
 Health check:
 
 ```bash
-curl http://localhost:5000/test
+curl https://sambhav-ai-u4pc.onrender.com/test
 ```
 
 ### 2) Frontend
@@ -52,7 +52,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173` and calls backend via `VITE_API_URL`.
+Frontend runs locally (e.g., `http://localhost:5173`) and calls backend via `VITE_API_URL`.
 
 ## Environment Variables
 
@@ -60,11 +60,11 @@ Frontend runs on `http://localhost:5173` and calls backend via `VITE_API_URL`.
 
 - `JWT_SECRET` (required)
 - `PORT` (default `5000`)
-- `FRONTEND_URL` (CORS origin, default `http://localhost:5173`)
+- `FRONTEND_URL` (CORS origin, default `https://sambhav-ai-u4pc.onrender.com`)
 
 ### Frontend (`frontend/frontend/.env`)
 
-- `VITE_API_URL` (example: `http://localhost:5000`)
+- `VITE_API_URL` (example: `https://sambhav-ai-u4pc.onrender.com`)
 
 ## Local Network Error Runbook
 
@@ -72,8 +72,8 @@ If signup/login shows `Network Error` in local development, validate these in or
 
 1. Backend is running on port `5000` (`npm run start` in `backend`).
 2. `GET /test` succeeds at `http://localhost:5000/test`.
-3. `frontend/frontend/.env` has `VITE_API_URL=http://localhost:5000`.
-4. `backend/.env` has `FRONTEND_URL=http://localhost:5173`.
+3. `frontend/frontend/.env` has `VITE_API_URL=http://localhost:5000` (for local dev) or `https://sambhav-ai-u4pc.onrender.com` (for production).
+4. `backend/.env` has `FRONTEND_URL=http://localhost:5173` (for local dev) or `https://sambhav-ai-u4pc.onrender.com` (for production).
 
 ## Render Free-Tier Behavior (Current Deployment Mode)
 

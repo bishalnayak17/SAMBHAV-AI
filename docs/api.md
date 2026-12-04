@@ -6,6 +6,7 @@ Source of truth: `backend/app.js`, `backend/routes/*`, `backend/controllers/*`.
 ## 1. Base and Auth
 
 - Base URL (local): `http://localhost:5000`
+- Base URL (production): `https://sambhav-ai-u4pc.onrender.com`
 - Protected endpoints require:
   - `Authorization: Bearer <jwt>`
 - Admin endpoints additionally require:

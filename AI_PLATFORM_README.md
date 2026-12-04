@@ -108,7 +108,7 @@ npm install
 cp .env.example .env
 # Edit .env with your GEMINI_API_KEY and JWT_SECRET
 npm run start
-# Runs on http://localhost:5001
+# Runs on https://sambhav-ai-u4pc.onrender.com
 ```
 
 ### Frontend Setup
@@ -116,9 +116,9 @@ npm run start
 cd frontend/frontend
 npm install
 cp .env.example .env
-# Edit .env with VITE_API_URL=http://localhost:5001
+# Edit .env with VITE_API_URL=https://sambhav-ai-u4pc.onrender.com
 npm run dev
-# Runs on http://localhost:5173
+# Runs locally (e.g., http://localhost:5173)
 ```
 
 ### Environment Variables
@@ -127,14 +127,14 @@ npm run dev
 ```env
 JWT_SECRET=your_secure_random_secret
 PORT=5001
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=https://sambhav-ai-u4pc.onrender.com
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
 **Frontend (.env)**
 ```env
-VITE_API_URL=http://localhost:5001
+VITE_API_URL=https://sambhav-ai-u4pc.onrender.com
 ```
 
 ---
