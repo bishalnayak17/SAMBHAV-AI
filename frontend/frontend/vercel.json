@@ -22,6 +22,6 @@
     }
   ],
   "env": {
-    "VITE_API_URL": "https://sambhav-backend.onrender.com"
+    "VITE_API_URL": "https://sambhav-ai-u4pc.onrender.com"
   }
 }
