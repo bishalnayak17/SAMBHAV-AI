@@ -57,6 +57,19 @@ const db = new sqlite3.Database(dbPath, (err) => {
   }
 });
 
+/*
+  Promise that resolves once schema initialization completes.
+
+  db.serialize() queues the CREATE TABLE statements but they run
+  asynchronously. Without waiting here, the server can start accepting
+  requests before tables exist — the exact race that crashes on Render.
+  Any consumer can `await schemaReady` before issuing queries.
+*/
+let schemaResolve;
+const schemaReady = new Promise((resolve) => {
+  schemaResolve = resolve;
+});
+
 // Report (don't swallow) any schema statement failure. A silent failure here
 // is what caused "no such table: monitoring_events" crashes on Render.
 const runSchema = (sql, label) => {
@@ -184,6 +197,10 @@ db.serialize(() => {
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `, "user_events");
+
+  // Resolve once all schema statements above have run, so consumers can
+  // `await schemaReady` before issuing queries against the tables.
+  db.run("SELECT 1", () => schemaResolve());
 });
 
 /*
@@ -238,3 +255,4 @@ ensureColumns("claims", [
 ]);
 
 module.exports = db;
+module.exports.schemaReady = schemaReady;
